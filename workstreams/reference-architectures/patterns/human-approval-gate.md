@@ -77,6 +77,22 @@ flowchart LR
 The proposal comes from whatever this gate is composed with, usually the
 [proposal/execution split](proposal-execution-split.md).
 
+Rules that come from combining these primitives, and so live here and not in
+the primitive files:
+
+- **Decision and deadline together.** If the `P5` decision and the `P6`
+  expiry arrive together, whichever is recorded first wins and the other is
+  dropped.
+- **After the decision.** Approval continues to execution. Rejection ends the
+  run or sends the proposal back with feedback. *Escalate* or an expired
+  deadline goes to `P8`.
+- **Stale approvals.** A `P6` timer can also limit how long an approval stays
+  valid before execution. A design may use an approval validity window,
+  executor-side precondition checks, or both. When both apply, both must pass
+  before execution. Rechecking preconditions or resuming the run does not
+  extend an expired approval. Open: if the validity window lapses before
+  execution, does the run go back to pending approval or end?
+
 ## Invariants (must hold in any implementation)
 
 - The approver is a uniquely identified human principal authorized for this

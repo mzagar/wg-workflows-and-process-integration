@@ -1,6 +1,6 @@
 # P7 ErrorBoundary
 
-**Obligation:** MUST \
+**Kind:** Scope \
 **Used in patterns:** [Proposal/execution split](../patterns/proposal-execution-split.md) · [Bounded convergence loop](../patterns/bounded-convergence-loop.md) · [Deterministic acceptance gate](../patterns/deterministic-acceptance-gate.md)
 
 ## Definition

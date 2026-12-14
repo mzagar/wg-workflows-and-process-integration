@@ -1,6 +1,6 @@
 # P12 AuditRecord
 
-**Obligation:** MUST \
+**Kind:** Record \
 **Used in patterns:** [Proposal/execution split](../patterns/proposal-execution-split.md) · [Human approval gate](../patterns/human-approval-gate.md) · [Bounded convergence loop](../patterns/bounded-convergence-loop.md) · [Deterministic acceptance gate](../patterns/deterministic-acceptance-gate.md)
 
 ## Definition

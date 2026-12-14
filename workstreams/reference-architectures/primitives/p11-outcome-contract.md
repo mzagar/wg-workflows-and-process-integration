@@ -1,6 +1,6 @@
 # P11 OutcomeContract
 
-**Obligation:** MUST \
+**Kind:** Record \
 **Used in patterns:** [Bounded convergence loop](../patterns/bounded-convergence-loop.md) · [Human approval gate](../patterns/human-approval-gate.md)
 
 ## Definition
