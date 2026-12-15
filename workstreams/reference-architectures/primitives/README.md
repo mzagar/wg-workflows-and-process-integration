@@ -15,31 +15,48 @@ have a construct for most of these, each under its own name.
 | [Pattern](../patterns/) | How do a few primitives combine to solve one recurring problem? | [Human approval gate](../patterns/human-approval-gate.md) |
 | [Reference architecture](../architectures/) | Which patterns and capabilities serve a practitioner job? | [Single-agent process with human approval](../architectures/single-agent-human-approval.md) |
 
-Primitives map to patterns, in both directions. Each primitive file lists the
-patterns that use it and what each pattern needs from it. Each pattern's
-header lists the primitives it's built from, and its *Primitive composition*
-section shows where each one sits, the same way an architecture's *Pattern
-composition* section places its patterns. Architectures don't reference
+A primitive file says what the block is, what goes in, what comes out, and
+what it guarantees by itself. It also names the other primitives it has a
+place for. It does not say when the block is required or how blocks combine.
+That is the job of a pattern.
+
+The test for any sentence: *is it true of this primitive alone?* If it needs a
+second primitive or a problem context, it belongs in a pattern. So "a timer
+fires at most once" is primitive text, and "a timeout is never approval" is
+pattern text.
+
+Each pattern's header lists the primitives it's built from, and its *Primitive
+composition* section shows where each one sits, the same way an architecture's
+*Pattern composition* section places its patterns. A primitive file links back
+to the patterns that use it, and nothing more. Architectures don't reference
 primitives directly; they reach them through the patterns they compose.
-Invariants and failure modes stay in the patterns, so the primitive files link
-to them instead of repeating them.
 
 ## The primitive set
 
-| ID | Primitive | Obligation | Used in patterns |
+| ID | Primitive | Kind | Used in patterns |
 | --- | --- | --- | --- |
-| P1 | [Trigger](p01-trigger.md) | MUST | Proposal/execution split, Durable wait |
-| P2 | [DeterministicFunction](p02-deterministic-function.md) | MUST | Proposal/execution split, Deterministic acceptance gate |
-| P3 | [AgentFunction](p03-agent-function.md) | MUST | Proposal/execution split, Bounded convergence loop |
-| P4 | [ToolCall](p04-tool-call.md) | MUST | Proposal/execution split, Bounded convergence loop |
-| P5 | [HumanCheckpoint](p05-human-checkpoint.md) | MUST | Human approval gate, Proposal/execution split |
-| P6 | [TimerDeadline](p06-timer-deadline.md) | MUST | Human approval gate, Durable wait |
-| P7 | [ErrorBoundary](p07-error-boundary.md) | MUST | Proposal/execution split, Bounded convergence loop, Deterministic acceptance gate |
-| P8 | [Escalation](p08-escalation.md) | MUST | Human approval gate, Bounded convergence loop |
-| P9 | [StateCommit](p09-state-commit.md) | MUST | Durable wait, Human approval gate, Bounded convergence loop |
-| P10 | [Budget](p10-budget.md) | MUST | Bounded convergence loop |
-| P11 | [OutcomeContract](p11-outcome-contract.md) | MUST | Bounded convergence loop, Human approval gate |
-| P12 | [AuditRecord](p12-audit-record.md) | MUST | Proposal/execution split, Human approval gate, Bounded convergence loop, Deterministic acceptance gate |
+| P1 | [Trigger](p01-trigger.md) | Node | Proposal/execution split, Durable wait |
+| P2 | [DeterministicFunction](p02-deterministic-function.md) | Node | Proposal/execution split, Deterministic acceptance gate |
+| P3 | [AgentFunction](p03-agent-function.md) | Node | Proposal/execution split, Bounded convergence loop |
+| P4 | [ToolCall](p04-tool-call.md) | Node | Proposal/execution split, Bounded convergence loop |
+| P5 | [HumanCheckpoint](p05-human-checkpoint.md) | Node | Human approval gate, Proposal/execution split |
+| P6 | [TimerDeadline](p06-timer-deadline.md) | Scope | Human approval gate, Durable wait |
+| P7 | [ErrorBoundary](p07-error-boundary.md) | Scope | Proposal/execution split, Bounded convergence loop, Deterministic acceptance gate |
+| P8 | [Escalation](p08-escalation.md) | Control transfer | Human approval gate, Bounded convergence loop |
+| P9 | [StateCommit](p09-state-commit.md) | Record | Durable wait, Human approval gate, Bounded convergence loop |
+| P10 | [Budget](p10-budget.md) | Scope | Bounded convergence loop |
+| P11 | [OutcomeContract](p11-outcome-contract.md) | Record | Bounded convergence loop, Human approval gate |
+| P12 | [AuditRecord](p12-audit-record.md) | Record | Proposal/execution split, Human approval gate, Bounded convergence loop, Deterministic acceptance gate |
+
+The kind says what sort of block it is:
+
+- **Node**: something that runs, a box in the diagram.
+- **Scope**: a limit around a node, such as time, failures, or cost.
+- **Control transfer**: moves the decision to someone else.
+- **Record**: what is saved, and how the run ends.
+
+A primitive has no obligation level. A primitive alone is never required; the
+pattern that uses it says when it is.
 
 Why each primitive is in the set, what was left out, and how IDs are assigned
 are recorded in [decisions/initial-primitive-set.md](decisions/initial-primitive-set.md).
@@ -78,7 +95,6 @@ what you still have to build.
 
 ## Notes
 
-- Obligation levels use RFC 2119 keywords. They are proposals for WG review.
 - The primitives use the [core workflow terms](../../taxonomy/terms.md). A
   *business task* is the request a workflow run handles, and the run handles
   it through *activities*. An activity can contain several primitives. `P2`

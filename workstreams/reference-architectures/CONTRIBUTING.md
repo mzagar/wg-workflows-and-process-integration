@@ -67,6 +67,8 @@ Do not use a domain example as an architecture name unless the job itself is inh
 - Use [`primitives/TEMPLATE.md`](primitives/TEMPLATE.md) in its stated order.
 - Add a primitive only when an existing pattern needs it. Record why with [`primitives/decisions/TEMPLATE.md`](primitives/decisions/TEMPLATE.md).
 - Name the role, not an implementation. Keep invariants and failure modes in the patterns.
+- Write a sentence in a primitive only if it is true of that primitive alone. If it needs a second primitive or a problem context, put it in the pattern.
+- A primitive has a kind, not an obligation level. The pattern that uses it says when it is required.
 - Add it to the *Built from primitives* line and the *Primitive composition* table of every pattern that uses it.
 
 ### For a reference architecture

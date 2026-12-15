@@ -1,6 +1,6 @@
 # P4 ToolCall
 
-**Obligation:** MUST \
+**Kind:** Node \
 **Used in patterns:** [Proposal/execution split](../patterns/proposal-execution-split.md) · [Bounded convergence loop](../patterns/bounded-convergence-loop.md)
 
 ## Definition

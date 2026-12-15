@@ -1,6 +1,6 @@
 # P2 DeterministicFunction
 
-**Obligation:** MUST \
+**Kind:** Node \
 **Used in patterns:** [Proposal/execution split](../patterns/proposal-execution-split.md) · [Deterministic acceptance gate](../patterns/deterministic-acceptance-gate.md)
 
 ## Definition

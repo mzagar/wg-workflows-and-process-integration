@@ -1,6 +1,6 @@
 # P8 Escalation
 
-**Obligation:** MUST \
+**Kind:** Control transfer \
 **Used in patterns:** [Human approval gate](../patterns/human-approval-gate.md) · [Bounded convergence loop](../patterns/bounded-convergence-loop.md)
 
 ## Definition

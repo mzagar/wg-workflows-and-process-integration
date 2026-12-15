@@ -1,6 +1,6 @@
 # P6 TimerDeadline
 
-**Obligation:** MUST \
+**Kind:** Scope \
 **Used in patterns:** [Human approval gate](../patterns/human-approval-gate.md) · [Durable wait](../patterns/durable-wait.md)
 
 ## Definition
@@ -14,24 +14,33 @@ finishes, and nobody notices until an audit turns it up. Every runtime we
 reviewed has native timers (unlike `P10 Budget`), so a missing deadline is a
 design mistake rather than a hard problem.
 
-## How the patterns use it
+## Inputs
 
-- **Human approval gate.** Every pending approval has a deadline. When it
-  fires, the run goes to `P8 Escalation` or ends as expired. It never counts as
-  approval.
-- **Durable wait.** Every parked run carries a timeout and an escalation or
-  expiry path. The timer is stored with the parked record (`P9`), so it
-  survives restarts.
+- What it limits: a function, a wait, or the whole workflow.
+- The limit: a duration or a point in time.
 
-If the decision and the deadline arrive together, whichever is recorded first
-wins and the other is dropped.
+## Outputs
 
-A timer can also limit how long an approval stays valid before execution. That
-is one of two ways to deal with stale approvals; the other is having the
-executor re-check preconditions (`P2`). A design may use an approval validity
-window, executor-side precondition checks, or both. When both apply, both must
-pass before execution. Rechecking preconditions or resuming the run does not
-extend an expired approval.
+- One *expired* event, if the limit is reached before the limited thing ends.
+- Nothing, if the limited thing ends first.
+
+## Behavior
+
+- The timer survives process restarts. A restart does not reset it.
+- It fires at most once.
+- It only reports that the limit was reached. What happens next is decided
+  where the timer is used.
+
+## Connects to
+
+| Connection point | Primitive | What goes there |
+| --- | --- | --- |
+| Pending timer | [P9 StateCommit](p09-state-commit.md) | The timer, stored with the parked run |
+| After expiry | [P8 Escalation](p08-escalation.md) or [P11 OutcomeContract](p11-outcome-contract.md) | Where an expired run goes |
+
+`P10 Budget` also has a wall-clock dimension. That one limits how long an
+agent works. `P6` limits everything else, including time spent waiting on a
+person.
 
 ## Implementation approaches (illustrative, not requirements)
 
@@ -42,18 +51,3 @@ extend an expired approval.
 | AWS Step Functions | Wait state / `TimeoutSeconds` | Callback tasks also accept a heartbeat timeout |
 | Temporal | Durable timer | Race it against a signal with a selector |
 | LangGraph | No first-class primitive | Built around the graph by the application |
-
-## Relationship to other primitives
-
-- [P5 HumanCheckpoint](p05-human-checkpoint.md): needs a deadline so it can't
-  stall the run.
-- [P8 Escalation](p08-escalation.md): where an expired deadline usually leads.
-- [P9 StateCommit](p09-state-commit.md): where pending timers are stored while
-  the run is parked.
-- [P10 Budget](p10-budget.md): includes the agent's wall-clock limit. Time
-  spent waiting on a person is limited here, not there.
-
-## Open questions
-
-- If an approval's validity window lapses before execution, does the run go
-  back to pending approval or end?

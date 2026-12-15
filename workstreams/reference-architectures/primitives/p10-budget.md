@@ -1,6 +1,6 @@
 # P10 Budget
 
-**Obligation:** MUST \
+**Kind:** Scope \
 **Used in patterns:** [Bounded convergence loop](../patterns/bounded-convergence-loop.md)
 
 ## Definition

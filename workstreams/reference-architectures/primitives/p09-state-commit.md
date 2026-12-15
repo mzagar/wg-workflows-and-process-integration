@@ -1,6 +1,6 @@
 # P9 StateCommit
 
-**Obligation:** MUST \
+**Kind:** Record \
 **Used in patterns:** [Durable wait](../patterns/durable-wait.md) · [Human approval gate](../patterns/human-approval-gate.md) · [Bounded convergence loop](../patterns/bounded-convergence-loop.md)
 
 ## Definition

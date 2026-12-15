@@ -17,8 +17,7 @@ What prompted the change. Name the pattern that needs it.
 
 ## Decision
 
-The primitive being added or changed, its proposed ID, name, and obligation
-level.
+The primitive being added or changed, its proposed ID, name, and kind.
 
 ## Why it is required
 

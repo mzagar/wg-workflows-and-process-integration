@@ -1,6 +1,6 @@
 # P1 Trigger
 
-**Obligation:** MUST \
+**Kind:** Node \
 **Used in patterns:** [Proposal/execution split](../patterns/proposal-execution-split.md) · [Durable wait](../patterns/durable-wait.md)
 
 ## Definition
