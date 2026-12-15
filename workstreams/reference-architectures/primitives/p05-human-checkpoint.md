@@ -16,22 +16,35 @@ that lives in the workflow's own state can show it happened. Which actions
 need one under a given regulation is for the Governance, Risk & Regulatory
 Alignment WG to say.
 
-## How the patterns use it
+## Inputs
 
-- **Human approval gate.** This is the primitive the gate is built on. The
-  checkpoint shows the exact proposal version the decision will apply to,
-  accepts only explicit *approve*, *reject*, or *escalate* from a named and
-  authorized person, records the decision before the run resumes (`P9`,
-  `P12`), and ignores duplicate decision events. It always has a
-  `P6 TimerDeadline`, and silence, timeout, or delivery failure never counts as
-  approval.
-- **Proposal/execution split.** When the authorization authority is a person,
-  `P5` is that authority. When it's a versioned policy, no primitive covers it
-  yet (see open questions).
+- The subject of the decision: the exact item the person is asked to decide on.
+- Who may decide: a person or a group of people.
+- The decisions the person may choose from.
 
-After the decision: approval goes to the executor (`P2`), rejection stops the
-run or sends the proposal back with feedback (`P3`), and escalation or an
-expired deadline goes to `P8 Escalation`.
+## Outputs
+
+- One decision from the allowed set.
+- The identity of the person who made it, and when.
+- Optional feedback from that person.
+
+## Behavior
+
+- The run stays paused until a decision arrives. The pause survives process
+  restarts.
+- Only an explicit decision from an allowed person ends the pause. Silence and
+  delivery failure are not decisions.
+- The decision applies to the subject that was shown, and to nothing else.
+- The same decision delivered twice counts once.
+
+## Connects to
+
+| Connection point | Primitive | What goes there |
+| --- | --- | --- |
+| Time limit | [P6 TimerDeadline](p06-timer-deadline.md) | How long the pause may last |
+| No decision, or "not mine to decide" | [P8 Escalation](p08-escalation.md) | Who gets the decision next |
+| Parked run | [P9 StateCommit](p09-state-commit.md) | The paused run and the decision |
+| Decision evidence | [P12 AuditRecord](p12-audit-record.md) | Who decided, on what, and when |
 
 ## Implementation approaches (illustrative, not requirements)
 
@@ -40,24 +53,11 @@ expired deadline goes to `P8 Escalation`.
 | BPMN 2.0 | User task + gateway | Engines such as Camunda support assignees and candidate groups |
 | n8n | `sendAndWait` operation | |
 | AWS Step Functions | `.waitForTaskToken` | The task token has to be protected and correlated |
-| Temporal | Signal | Race it against a durable timer for the deadline |
+| Temporal | Signal | |
 | LangGraph | `interrupt()` | Waits indefinitely unless the application adds a timeout |
 
-Each of these can host the pause. None of them alone checks approver identity,
-binds the decision to a proposal version, deduplicates events, and writes the
-audit record. The [human approval gate](../patterns/human-approval-gate.md)
-pattern lists what you add for each.
-
-## Relationship to other primitives
-
-- [P3 AgentFunction](p03-agent-function.md): produces the proposal and gets the
-  feedback on re-entry.
-- [P6 TimerDeadline](p06-timer-deadline.md): sets the decision deadline.
-- [P8 Escalation](p08-escalation.md): handles escalation and expired deadlines.
-- [P9 StateCommit](p09-state-commit.md): holds the parked run and the recorded
-  decision.
-- [P12 AuditRecord](p12-audit-record.md): who decided, on which version, and
-  when.
+Each of these can host the pause. None of them alone checks who decided, ties
+the decision to the subject that was shown, or drops duplicate events.
 
 ## Open questions
 
