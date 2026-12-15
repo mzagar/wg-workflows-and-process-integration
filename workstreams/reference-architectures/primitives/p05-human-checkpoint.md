@@ -22,9 +22,9 @@ Alignment WG to say.
   checkpoint shows the exact proposal version the decision will apply to,
   accepts only explicit *approve*, *reject*, or *escalate* from a named and
   authorized person, records the decision before the run resumes (`P9`,
-  `P12`), and ignores duplicate decision events. It always has a
-  `P6 TimerDeadline`, and silence, timeout, or delivery failure never counts as
-  approval.
+  `P12`), and ignores duplicate decision events. When a deadline is required
+  and what a timeout means are rules of the gate; see its
+  [invariants](../patterns/human-approval-gate.md#invariants-must-hold-in-any-implementation).
 - **Proposal/execution split.** When the authorization authority is a person,
   `P5` is that authority. When it's a versioned policy, no primitive covers it
   yet (see open questions).
